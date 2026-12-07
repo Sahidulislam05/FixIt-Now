@@ -69,7 +69,7 @@ export default function TechniciansPage() {
     <main className="flex-1">
       <PageHeader
         eyebrow="Technicians"
-        title={<>The people who <em className="text-primary">show up.</em></>}
+        title={<>The people who <span className="text-primary">show up.</span></>}
         description="Profiles list each technician's skills, experience and the rating they earned from completed jobs."
       />
 

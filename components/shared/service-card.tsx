@@ -46,10 +46,10 @@ export function CategoryIcon({
 
 /** Tone is chosen from the category name so each trade keeps the same look. */
 const COVER_TONES = [
+  "bg-muted text-foreground",
+  "bg-primary/10 text-primary",
   "bg-deep text-deep-foreground",
-  "bg-primary text-primary-foreground",
-  "bg-highlight text-highlight-foreground",
-  "bg-foreground text-background",
+  "bg-secondary text-secondary-foreground",
 ];
 
 function toneFor(seed: string) {
@@ -139,7 +139,7 @@ export function ServiceCard({ service }: { service: Service }) {
           </div>
           <Link
             href={`/services/${service.id}`}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
           >
             View details
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

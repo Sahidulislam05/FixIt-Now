@@ -62,8 +62,9 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold md:text-4xl">User Management</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="eyebrow">Admin</p>
+        <h1 className="mt-1 text-3xl font-semibold md:text-4xl">User Management</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           View and manage all registered platform users
         </p>
       </div>
@@ -129,7 +130,7 @@ export default function AdminUsersPage() {
                   <TableBody>
                     {users.map((u) => (
                       <TableRow key={u.id}>
-                        <TableCell className="font-semibold">
+                        <TableCell className="font-semibold whitespace-nowrap">
                           <div className="flex items-center gap-2.5">
                             <div className="relative h-8 w-8 rounded-full overflow-hidden bg-muted shrink-0">
                               <Image
@@ -143,7 +144,7 @@ export default function AdminUsersPage() {
                             {u.name}
                           </div>
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
+                        <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                           {u.email}
                         </TableCell>
                         <TableCell>

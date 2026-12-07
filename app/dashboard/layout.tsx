@@ -140,7 +140,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <LogOut className="size-4" /> Log out
         </button>
       </div>
-      <div className="stripe h-1.5" aria-hidden />
     </div>
   );
 

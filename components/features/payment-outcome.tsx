@@ -165,7 +165,7 @@ export function PaymentOutcome({ intent }: { intent: PaymentIntent }) {
 
   return (
     <main className="ruled flex flex-1 items-center justify-center px-4 py-20">
-      <div className="w-full max-w-md animate-rise rounded-xl border bg-card p-8 text-center shadow-[6px_6px_0_0_var(--foreground)]">
+      <div className="w-full max-w-md animate-rise rounded-xl border bg-card p-8 text-center">
         <div
           className={`mx-auto grid size-20 place-items-center rounded-full transition-colors duration-500 ${
             checking ? "bg-muted text-muted-foreground" : toneClass

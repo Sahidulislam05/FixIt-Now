@@ -123,8 +123,8 @@ export function RegisterForm() {
                         className={cn(
                           "relative flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-4 transition-all",
                           selected
-                            ? "border-foreground shadow-[3px_3px_0_0_var(--foreground)]"
-                            : "hover:border-foreground/40",
+                            ? "border-primary bg-primary/5"
+                            : "hover:border-foreground/30",
                         )}
                       >
                         <RadioGroupItem id={`role-${role.value}`} value={role.value} className="sr-only" />

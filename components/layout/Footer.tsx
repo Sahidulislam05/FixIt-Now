@@ -45,8 +45,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-deep text-deep-foreground">
-      <div className="stripe h-2" aria-hidden />
+    <footer className="mt-auto border-t bg-deep text-deep-foreground">
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div className="space-y-6">

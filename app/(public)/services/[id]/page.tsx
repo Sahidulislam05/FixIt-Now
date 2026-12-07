@@ -168,7 +168,7 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <Reveal className="overflow-hidden rounded-xl border bg-card shadow-[6px_6px_0_0_var(--foreground)]">
+            <Reveal className="overflow-hidden rounded-xl border bg-card">
               <div className="border-b p-6">
                 <p className="eyebrow">Fixed price</p>
                 <p className="mt-1 font-display text-5xl font-semibold">{formatTaka(service.price)}</p>

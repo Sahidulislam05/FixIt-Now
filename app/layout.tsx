@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers/providers";
 import { SiteChrome } from "@/components/layout/site-chrome";
 
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  axes: ["SOFT", "opsz"],
-  style: ["normal", "italic"],
-});
-
-const sans = Schibsted_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
@@ -39,7 +32,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("h-full", display.variable, sans.variable, mono.variable)}
+      className={cn("h-full", inter.variable, mono.variable)}
     >
       <body className="flex min-h-full flex-col">
         <Providers>

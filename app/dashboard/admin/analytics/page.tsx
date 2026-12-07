@@ -16,6 +16,7 @@ import {
 } from "recharts";
 
 import { useAdminBookings, useAdminUsers } from "@/hooks/queries/use-admin";
+import { formatBookingStatus } from "@/lib/booking-status";
 import type { BookingStatus, Role } from "@/lib/types";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -60,7 +61,7 @@ export default function AdminAnalyticsPage() {
   const statusChartData = useMemo(() => {
     const counts = countBy(bookings.map((b) => b.status));
     return Object.entries(counts).map(([status, value]) => ({
-      name: status,
+      name: formatBookingStatus(status as BookingStatus),
       value,
       fill: STATUS_COLORS[status as BookingStatus] ?? "var(--chart-5)",
     }));
@@ -105,8 +106,9 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold md:text-4xl">Analytics</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="eyebrow">Admin</p>
+        <h1 className="mt-1 text-3xl font-semibold md:text-4xl">Analytics</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Booking and user breakdown, based on the latest {bookings.length} bookings.
         </p>
       </div>
@@ -142,7 +144,14 @@ export default function AdminAnalyticsPage() {
                       <Cell key={entry.name} fill={entry.fill} />
                     ))}
                   </Pie>
-                  <Tooltip />
+                  <Tooltip
+                    contentStyle={{
+                      background: "var(--popover)",
+                      color: "var(--popover-foreground)",
+                      border: "1px solid var(--border)",
+                      borderRadius: 8,
+                    }}
+                  />
                   <Legend
                     verticalAlign="bottom"
                     height={36}
@@ -183,7 +192,15 @@ export default function AdminAnalyticsPage() {
                     axisLine={false}
                     width={28}
                   />
-                  <Tooltip cursor={{ fill: "var(--muted)" }} />
+                  <Tooltip
+                    cursor={{ fill: "var(--muted)" }}
+                    contentStyle={{
+                      background: "var(--popover)",
+                      color: "var(--popover-foreground)",
+                      border: "1px solid var(--border)",
+                      borderRadius: 8,
+                    }}
+                  />
                   <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                     {roleChartData.map((entry) => (
                       <Cell key={entry.name} fill={entry.fill} />
@@ -224,7 +241,15 @@ export default function AdminAnalyticsPage() {
                     axisLine={false}
                     width={28}
                   />
-                  <Tooltip cursor={{ fill: "var(--muted)" }} />
+                  <Tooltip
+                    cursor={{ fill: "var(--muted)" }}
+                    contentStyle={{
+                      background: "var(--popover)",
+                      color: "var(--popover-foreground)",
+                      border: "1px solid var(--border)",
+                      borderRadius: 8,
+                    }}
+                  />
                   <Bar
                     dataKey="bookings"
                     fill="var(--chart-1)"

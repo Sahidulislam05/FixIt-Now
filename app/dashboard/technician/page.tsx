@@ -93,10 +93,11 @@ export default function TechnicianOverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold md:text-4xl">
+        <p className="eyebrow">Technician</p>
+        <h1 className="mt-1 text-3xl font-semibold md:text-4xl">
           Your workshop
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           Requests, upcoming jobs and earnings at a glance.
         </p>
       </div>
@@ -124,8 +125,14 @@ export default function TechnicianOverviewPage() {
                   <p className="text-sm text-muted-foreground">
                     {nextJob.customer?.name} • {nextJob.address}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {new Date(nextJob.scheduledDate).toLocaleString()}
+                  <p className="font-mono text-xs text-muted-foreground mt-1">
+                    {new Date(nextJob.scheduledDate).toLocaleString("en-GB", {
+                      weekday: "short",
+                      day: "numeric",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </p>
                 </div>
                 <BookingStatusBadge status={nextJob.status} />
@@ -136,11 +143,11 @@ export default function TechnicianOverviewPage() {
               </p>
             )}
             <div className="pt-4">
-              <Link href="/dashboard/technician/bookings">
-                <Button variant="outline" className="w-full gap-2">
+              <Button variant="outline" className="w-full gap-2" asChild>
+                <Link href="/dashboard/technician/bookings">
                   View All Bookings <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -152,23 +159,22 @@ export default function TechnicianOverviewPage() {
               Quick Actions
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2">
-            <Link href="/dashboard/technician/services">
-              <Button variant="outline" className="w-full justify-start gap-2">
-                <Wrench className="h-4 w-4" /> Manage Services (
-                {services.length})
-              </Button>
-            </Link>
-            <Link href="/dashboard/technician/availability">
-              <Button variant="outline" className="w-full justify-start gap-2">
+          <CardContent className="flex flex-col gap-2">
+            <Button variant="outline" className="w-full justify-start gap-2" asChild>
+              <Link href="/dashboard/technician/services">
+                <Wrench className="h-4 w-4" /> Manage Services ({services.length})
+              </Link>
+            </Button>
+            <Button variant="outline" className="w-full justify-start gap-2" asChild>
+              <Link href="/dashboard/technician/availability">
                 <CalendarClock className="h-4 w-4" /> Set Availability
-              </Button>
-            </Link>
-            <Link href="/dashboard/technician/profile">
-              <Button variant="outline" className="w-full justify-start gap-2">
+              </Link>
+            </Button>
+            <Button variant="outline" className="w-full justify-start gap-2" asChild>
+              <Link href="/dashboard/technician/profile">
                 <CheckCircle2 className="h-4 w-4" /> Complete Profile
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       </div>

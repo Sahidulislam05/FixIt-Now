@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { getMyPayments } from "@/lib/api/payments";
-import { Payment } from "@/lib/types";
+import { formatTaka } from "@/lib/format";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +18,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { SimplePagination } from "@/components/shared/simple-pagination";
 import { CreditCard } from "lucide-react";
+import { Payment } from "@/lib/types";
 
 const PAGE_SIZE = 10;
 
@@ -82,8 +83,9 @@ export default function CustomerPaymentsHistoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold md:text-4xl">Payment History</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="eyebrow">Customer</p>
+        <h1 className="mt-1 text-3xl font-semibold md:text-4xl">Payment History</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           View all your completed transaction records
         </p>
       </div>
@@ -109,29 +111,33 @@ export default function CustomerPaymentsHistoryPage() {
                     <TableRow>
                       <TableHead>Transaction ID</TableHead>
                       <TableHead>Service</TableHead>
-                      <TableHead>Amount</TableHead>
+                      <TableHead className="text-right">Amount</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Date</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {payments.map((pmt) => (
-                      <TableRow key={pmt.id}>
-                        <TableCell className="font-mono text-xs">
+                      <TableRow key={pmt.id} className="animate-rise">
+                        <TableCell className="font-mono text-xs whitespace-nowrap">
                           {pmt.tranId || pmt.id}
                         </TableCell>
-                        <TableCell className="font-medium">
+                        <TableCell className="max-w-[220px] truncate font-medium">
                           {pmt.booking?.service?.title || "Service"}
                         </TableCell>
-                        <TableCell className="font-bold text-primary">
-                          ৳{pmt.amount}
+                        <TableCell className="text-right font-display text-base font-semibold whitespace-nowrap">
+                          {formatTaka(pmt.amount)}
                         </TableCell>
                         <TableCell>
                           {renderPaymentStatusBadge(pmt.status || "PAID")}
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
+                        <TableCell className="font-mono text-xs whitespace-nowrap text-muted-foreground">
                           {pmt.createdAt
-                            ? new Date(pmt.createdAt).toLocaleDateString()
+                            ? new Date(pmt.createdAt).toLocaleDateString("en-GB", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              })
                             : "N/A"}
                         </TableCell>
                       </TableRow>

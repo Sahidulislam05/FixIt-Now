@@ -23,7 +23,7 @@ export function AuthShell({ eyebrow, title, subtitle, aside, children }: AuthShe
       >
         <div className="ruled absolute inset-0 opacity-40" aria-hidden />
         <div className="relative">
-          <p className="eyebrow !text-highlight">FixItNow</p>
+          <p className="eyebrow !text-primary">FixItNow</p>
           <h2 className="mt-4 text-4xl leading-tight font-semibold">{aside.heading}</h2>
         </div>
         <ul className="relative mt-auto space-y-4">
@@ -35,14 +35,13 @@ export function AuthShell({ eyebrow, title, subtitle, aside, children }: AuthShe
               transition={{ delay: 0.3 + i * 0.1 }}
               className="flex items-start gap-3 text-deep-foreground/85"
             >
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
                 <Check className="size-3" strokeWidth={3} />
               </span>
               {point}
             </motion.li>
           ))}
         </ul>
-        <div className="stripe absolute right-0 bottom-0 left-0 h-2" aria-hidden />
       </motion.aside>
 
       <motion.section

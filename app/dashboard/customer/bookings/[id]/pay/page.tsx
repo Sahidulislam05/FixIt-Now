@@ -16,11 +16,13 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
+import { BookingStatusBadge } from "@/components/shared/booking-status-badge";
+import { formatTaka } from "@/lib/format";
 import {
   ArrowLeft,
   ShieldCheck,
   CreditCard,
+  Loader2,
   Wrench,
   Calendar,
   User,
@@ -110,9 +112,9 @@ export default function PayBookingPage({
     return (
       <div className="text-center py-12 space-y-4">
         <p>Booking not found or unavailable.</p>
-        <Link href="/dashboard/customer/bookings">
-          <Button variant="outline">Back to Bookings</Button>
-        </Link>
+        <Button variant="outline" asChild>
+          <Link href="/dashboard/customer/bookings">Back to Bookings</Link>
+        </Button>
       </div>
     );
   }
@@ -141,10 +143,7 @@ export default function PayBookingPage({
                 : "This booking can no longer be paid."}
             </p>
             <p className="text-primary/80">
-              Current status:{" "}
-              <Badge variant="outline" className="border-primary/40">
-                {booking.status}
-              </Badge>{" "}
+              Current status: <BookingStatusBadge status={booking.status} />{" "}
               {alreadyPaid
                 ? "— no further action is needed."
                 : "— payment is only available while a booking is Accepted."}
@@ -181,8 +180,14 @@ export default function PayBookingPage({
               <span className="text-muted-foreground flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-primary" /> Schedule:
               </span>
-              <span className="font-medium text-xs">
-                {new Date(booking.scheduledDate).toLocaleString()}
+              <span className="font-mono text-xs">
+                {new Date(booking.scheduledDate).toLocaleString("en-GB", {
+                  weekday: "short",
+                  day: "numeric",
+                  month: "short",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
               </span>
             </div>
           </div>
@@ -197,18 +202,18 @@ export default function PayBookingPage({
               </p>
             </div>
             <div className="font-display text-4xl font-semibold text-primary">
-              ৳{booking.totalPrice}
+              {formatTaka(booking.totalPrice)}
             </div>
           </div>
         </CardContent>
 
         <CardFooter className="p-6 pt-0">
           {notPayable ? (
-            <Link href="/dashboard/customer/bookings" className="w-full">
-              <Button size="lg" variant="outline" className="w-full font-bold">
+            <Button size="lg" variant="outline" className="w-full font-bold" asChild>
+              <Link href="/dashboard/customer/bookings">
                 Back to My Bookings
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ) : (
             <Button
               size="lg"
@@ -216,7 +221,7 @@ export default function PayBookingPage({
               onClick={handlePayment}
               disabled={paying}
             >
-              <CreditCard className="h-5 w-5" />
+              {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : <CreditCard className="h-5 w-5" />}
               {paying ? "Redirecting to Gateway..." : "Pay via SSLCommerz"}
             </Button>
           )}

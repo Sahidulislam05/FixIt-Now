@@ -69,7 +69,7 @@ export function Hero({ services, categories, totals, loading }: HeroProps) {
               </motion.span>
             ))}
             <motion.span
-              className="relative inline-block italic text-primary"
+              className="relative inline-block text-primary"
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
@@ -81,7 +81,7 @@ export function Hero({ services, categories, totals, loading }: HeroProps) {
               before
               <motion.svg
                 viewBox="0 0 200 12"
-                className="absolute -bottom-2 left-0 h-3 w-full text-highlight"
+                className="absolute -bottom-2 left-0 h-3 w-full text-primary/40"
                 aria-hidden
               >
                 <motion.path
@@ -126,7 +126,7 @@ export function Hero({ services, categories, totals, loading }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="mt-8 flex max-w-xl flex-col gap-2 rounded-xl border bg-card p-2 shadow-[4px_4px_0_0_var(--foreground)] sm:flex-row"
+            className="mt-8 flex max-w-xl flex-col gap-2 rounded-xl border bg-card p-1.5 transition-colors focus-within:border-primary sm:flex-row"
             role="search"
           >
             <label htmlFor="hero-search" className="sr-only">
@@ -175,14 +175,13 @@ export function Hero({ services, categories, totals, loading }: HeroProps) {
 
         {/* Live job board: real listings that rotate, hover to pause, dots to pick */}
         <motion.div
-          initial={{ opacity: 0, rotate: 2, y: 24 }}
-          animate={{ opacity: 1, rotate: 0, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           className="relative"
         >
-          <div className="absolute -top-3 -right-3 -bottom-3 -left-3 -z-10 hidden rotate-2 rounded-2xl bg-deep sm:block" />
           <div className="overflow-hidden rounded-2xl border bg-card">
             <div className="flex items-center justify-between border-b bg-muted/60 px-5 py-3">
               <p className="eyebrow">Open on the board</p>
@@ -243,7 +242,7 @@ export function Hero({ services, categories, totals, loading }: HeroProps) {
                           </span>
                         </p>
                       </div>
-                      <p className="-rotate-3 rounded-md border-2 border-primary px-2.5 py-1 font-display text-2xl font-semibold text-primary">
+                      <p className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-1.5 font-mono text-lg font-semibold text-primary">
                         {formatTaka(current.price)}
                       </p>
                     </div>
@@ -277,17 +276,17 @@ export function Hero({ services, categories, totals, loading }: HeroProps) {
               ))}
             </div>
 
-            <dl className="grid grid-cols-3 divide-x border-t bg-foreground text-background">
+            <dl className="grid grid-cols-3 divide-x border-t bg-muted/40 text-foreground">
               {[
                 { label: "Services", value: totals.services },
                 { label: "Technicians", value: totals.technicians },
                 { label: "Trades", value: totals.categories },
               ].map((stat) => (
                 <div key={stat.label} className="px-4 py-4">
-                  <dt className="font-mono text-[0.65rem] tracking-widest text-background/60 uppercase">
+                  <dt className="font-mono text-[0.65rem] tracking-widest text-muted-foreground uppercase">
                     {stat.label}
                   </dt>
-                  <dd className="mt-1 font-display text-3xl font-semibold">
+                  <dd className="mt-1 font-display text-2xl font-bold sm:text-3xl">
                     {stat.value === undefined ? (
                       "—"
                     ) : (

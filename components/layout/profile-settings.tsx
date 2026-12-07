@@ -55,7 +55,7 @@ export function ProfileSettings({ children }: { children?: React.ReactNode }) {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-5">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border-4 border-card shadow-[4px_4px_0_0_var(--foreground)]">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border bg-card">
           <Image src={getAvatarUrl(user.id)} alt="" fill sizes="80px" />
         </div>
         <div className="min-w-0">

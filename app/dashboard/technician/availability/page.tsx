@@ -17,7 +17,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Clock, Save } from "lucide-react";
+import { Clock, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 
 interface DaySchedule {
@@ -122,10 +122,11 @@ export default function TechnicianAvailabilityPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold md:text-4xl">
+        <p className="eyebrow">Technician</p>
+        <h1 className="mt-1 text-3xl font-semibold md:text-4xl">
           Weekly Availability
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           Set your working days and daily working hours
         </p>
       </div>
@@ -147,16 +148,18 @@ export default function TechnicianAvailabilityPage() {
               className="pt-4 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               {/* Day & Toggle Switch */}
-              <div className="flex items-center gap-3 w-36">
+              <div className="flex items-center gap-3 sm:w-40">
                 <Switch
+                  id={`day-${item.day}`}
                   checked={item.isAvailable}
                   onCheckedChange={(checked) => handleToggleDay(index, checked)}
                 />
-                <span
-                  className={`font-medium text-sm ${item.isAvailable ? "text-foreground" : "text-muted-foreground line-through"}`}
+                <label
+                  htmlFor={`day-${item.day}`}
+                  className={`cursor-pointer font-medium text-sm capitalize ${item.isAvailable ? "text-foreground" : "text-muted-foreground line-through"}`}
                 >
-                  {item.day}
-                </span>
+                  {item.day.toLowerCase()}
+                </label>
               </div>
 
               {/* Working Hours Input */}
@@ -164,20 +167,22 @@ export default function TechnicianAvailabilityPage() {
                 <div className="flex items-center gap-2">
                   <Input
                     type="time"
+                    aria-label={`${item.day.toLowerCase()} start time`}
                     value={item.startTime}
                     onChange={(e) =>
                       handleTimeChange(index, "startTime", e.target.value)
                     }
-                    className="w-32 text-xs"
+                    className="w-32 font-mono text-xs"
                   />
                   <span className="text-xs text-muted-foreground">to</span>
                   <Input
                     type="time"
+                    aria-label={`${item.day.toLowerCase()} end time`}
                     value={item.endTime}
                     onChange={(e) =>
                       handleTimeChange(index, "endTime", e.target.value)
                     }
-                    className="w-32 text-xs"
+                    className="w-32 font-mono text-xs"
                   />
                 </div>
               ) : (
@@ -191,7 +196,7 @@ export default function TechnicianAvailabilityPage() {
 
         <CardFooter className="border-t pt-4 flex justify-end">
           <Button onClick={handleSave} disabled={saving} className="gap-2">
-            <Save className="h-4 w-4" />
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             {saving ? "Saving Schedule..." : "Save Schedule"}
           </Button>
         </CardFooter>

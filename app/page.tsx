@@ -116,7 +116,7 @@ export default function HomePage() {
       {/* Trades ticker */}
       {categories.length > 0 && (
         <div
-          className="overflow-hidden border-b bg-highlight py-3 text-highlight-foreground"
+          className="overflow-hidden border-b bg-muted/40 py-3 text-foreground"
           aria-hidden
         >
           <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
@@ -124,10 +124,10 @@ export default function HomePage() {
               return (
                 <span
                   key={`${cat.id}-${i}`}
-                  className="flex items-center gap-3 font-display text-xl italic"
+                  className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground"
                 >
-                  <CategoryIcon category={cat.name} className="size-5" /> {cat.name}
-                  <span className="ml-7 text-highlight-foreground/40">✳</span>
+                  <CategoryIcon category={cat.name} className="size-4 text-primary" /> {cat.name}
+                  <span className="ml-7 text-border">•</span>
                 </span>
               );
             })}
@@ -144,7 +144,7 @@ export default function HomePage() {
             title={
               <>
                 Whatever broke, there&apos;s a{" "}
-                <em className="text-primary">specialist</em> for it.
+                <span className="text-primary">specialist</span> for it.
               </>
             }
             description="Browse by trade to see every listed service, its price and who does the work."
@@ -172,27 +172,27 @@ export default function HomePage() {
                     <Reveal delay={i * 0.04} className="h-full">
                       <Link
                         href={`/services?categoryId=${cat.id}`}
-                        className="group relative flex h-full flex-col gap-6 p-5 transition-colors hover:bg-foreground hover:text-background sm:p-6"
+                        className="group relative flex h-full flex-col gap-6 p-5 transition-colors hover:bg-muted/60 sm:p-6"
                       >
                         <div className="flex items-start justify-between">
                           <CategoryIcon
                             category={cat.name}
-                            className="size-8 text-primary transition-transform duration-500 group-hover:-rotate-12"
-                            strokeWidth={1.5}
+                            className="size-7 text-primary transition-transform duration-300 group-hover:scale-110"
+                            strokeWidth={1.6}
                           />
-                          <span className="font-mono text-xs text-muted-foreground group-hover:text-background/60">
+                          <span className="font-mono text-xs text-muted-foreground">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-display text-lg font-semibold sm:text-xl">
+                          <h3 className="font-display text-lg font-semibold group-hover:text-primary sm:text-xl">
                             {cat.name}
                           </h3>
-                          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground group-hover:text-background/70">
+                          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                             {cat.description}
                           </p>
                         </div>
-                        <ArrowUpRight className="absolute right-5 bottom-5 size-5 opacity-0 transition-all group-hover:opacity-100" />
+                        <ArrowUpRight className="absolute right-5 bottom-5 size-4 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
                       </Link>
                     </Reveal>
                   </div>
@@ -212,7 +212,7 @@ export default function HomePage() {
               title={
                 <>
                   Four steps, and you always know{" "}
-                  <em className="text-highlight">where you stand.</em>
+                  <span className="text-primary">where you stand.</span>
                 </>
               }
               description="Every booking moves through the same visible stages, for you and for the technician."
@@ -230,8 +230,8 @@ export default function HomePage() {
                       className="size-7 text-highlight"
                       strokeWidth={1.5}
                     />
-                    <span className="font-display text-5xl text-deep-foreground/20 italic">
-                      {i + 1}
+                    <span className="font-mono text-2xl font-medium text-deep-foreground/30">
+                      0{i + 1}
                     </span>
                   </div>
                   <h3 className="font-display text-xl font-semibold">
@@ -295,7 +295,7 @@ export default function HomePage() {
               title={
                 <>
                   Technicians with a{" "}
-                  <em className="text-primary">track record.</em>
+                  <span className="text-primary">track record.</span>
                 </>
               }
               description="Ratings come only from customers who completed a paid booking."
@@ -342,7 +342,7 @@ export default function HomePage() {
                 <figure
                   className={`flex h-full flex-col rounded-xl border p-7 ${
                     i === 1
-                      ? "bg-primary text-primary-foreground md:-translate-y-4"
+                      ? "border-primary/40 bg-primary/5"
                       : "bg-card"
                   }`}
                 >
@@ -436,13 +436,13 @@ export default function HomePage() {
       {/* 07 — Calls to action */}
       <section className="mx-auto grid w-full max-w-7xl gap-5 px-4 pb-24 sm:px-6 md:grid-cols-2">
         <Reveal className="h-full">
-          <div className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-foreground p-8 text-background md:p-10">
-            <p className="eyebrow !text-background/60">For technicians</p>
+          <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border bg-deep p-8 text-deep-foreground md:p-10">
+            <p className="eyebrow !text-deep-foreground/60">For technicians</p>
             <h2 className="mt-3 text-3xl font-semibold md:text-4xl">
               Run your trade,{" "}
-              <em className="text-highlight">not your inbox.</em>
+              <span className="text-primary">not your inbox.</span>
             </h2>
-            <p className="mt-4 max-w-md text-background/70">
+            <p className="mt-4 max-w-md text-deep-foreground/75">
               List your services, set your working hours and get paid through
               the platform. No listing fees.
             </p>
@@ -451,18 +451,14 @@ export default function HomePage() {
                 Join as a technician <ArrowRight />
               </Link>
             </Button>
-            <div
-              className="stripe absolute top-0 right-0 h-full w-3"
-              aria-hidden
-            />
           </div>
         </Reveal>
         <Reveal delay={0.08} className="h-full">
-          <div className="ruled flex h-full flex-col rounded-2xl border bg-card p-8 md:p-10">
+          <div className="flex h-full flex-col rounded-2xl border bg-card p-8 md:p-10">
             <p className="eyebrow">Just looking around?</p>
             <h2 className="mt-3 text-3xl font-semibold md:text-4xl">
               Try the whole flow with a{" "}
-              <em className="text-primary">demo account.</em>
+              <span className="text-primary">demo account.</span>
             </h2>
             <p className="mt-4 max-w-md text-muted-foreground">
               Log in as a customer, technician or admin. The demo data has a

@@ -113,7 +113,7 @@ export function Navbar() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
-                  className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-medium transition-colors hover:border-foreground/40"
+                  className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-medium transition-colors hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   aria-label="Open account menu"
                 >
                   <Avatar className="size-8">

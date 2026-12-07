@@ -81,7 +81,7 @@ export default function TechnicianProfilePage({
             All technicians
           </Link>
           <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end">
-            <div className="relative size-28 shrink-0 animate-rise overflow-hidden rounded-2xl border-4 border-card shadow-[5px_5px_0_0_var(--foreground)]">
+            <div className="relative size-28 shrink-0 animate-rise overflow-hidden rounded-2xl border bg-card">
               <Image
                 src={getAvatarUrl(tech.id)}
                 alt={tech.name}
@@ -248,7 +248,7 @@ export default function TechnicianProfilePage({
           id="book"
           className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start"
         >
-          <Reveal className="rounded-xl border bg-card p-6 shadow-[6px_6px_0_0_var(--foreground)]">
+          <Reveal className="rounded-xl border bg-card p-6">
             <p className="eyebrow">Book {tech.name.split(" ")[0]}</p>
             <h2 className="mt-1 mb-6 text-2xl font-semibold">
               Request a visit

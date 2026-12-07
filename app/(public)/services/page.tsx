@@ -87,7 +87,7 @@ function ServicesPageContent() {
     <main className="flex-1">
       <PageHeader
         eyebrow="Services"
-        title={<>Find the right <em className="text-primary">pair of hands.</em></>}
+        title={<>Find the right <span className="text-primary">pair of hands.</span></>}
         description="Every listing shows a fixed price for its scope of work, the technician doing it and where they're based."
       />
 

@@ -21,7 +21,7 @@ export default function ContactPage() {
     <main className="flex-1">
       <PageHeader
         eyebrow="Contact"
-        title={<>Talk to a <em className="text-primary">person.</em></>}
+        title={<>Talk to a <span className="text-primary">person.</span></>}
         description="Booking question, payment problem, or thinking of joining as a technician — write to us and we'll reply within a working day."
       />
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-xl border bg-card p-6 shadow-[6px_6px_0_0_var(--foreground)] sm:p-8">
+          <div className="rounded-xl border bg-card p-6 sm:p-8">
             <h2 className="text-2xl font-semibold">Send us a message</h2>
             <p className="mt-1 mb-6 text-sm text-muted-foreground">All fields are required.</p>
             <ContactForm />

@@ -40,7 +40,7 @@ export default function AboutPage() {
     <main className="flex-1">
       <PageHeader
         eyebrow="About FixItNow"
-        title={<>Small repairs shouldn&apos;t be a <em className="text-primary">big hassle.</em></>}
+        title={<>Small repairs shouldn&apos;t be a <span className="text-primary">big hassle.</span></>}
         description="We started FixItNow after one too many evenings spent calling numbers from a wall flyer. Finding someone reliable to fix a socket or service an AC should take minutes, not days."
       />
 
@@ -84,10 +84,10 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <Reveal className="relative overflow-hidden rounded-2xl bg-deep px-8 py-14 text-deep-foreground md:px-14">
+        <Reveal className="relative overflow-hidden rounded-2xl border bg-deep px-8 py-14 text-deep-foreground md:px-14">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold md:text-5xl">
-              Got something that needs <em className="text-highlight">fixing?</em>
+              Got something that needs <span className="text-primary">fixing?</span>
             </h2>
             <p className="mt-4 text-lg text-deep-foreground/70">
               Browse services by trade, compare technicians and send a request in a couple of minutes.
@@ -103,7 +103,6 @@ export default function AboutPage() {
               </Button>
             </div>
           </div>
-          <div className="stripe absolute top-0 right-0 hidden h-full w-4 md:block" aria-hidden />
         </Reveal>
       </section>
     </main>

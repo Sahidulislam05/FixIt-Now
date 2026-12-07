@@ -116,7 +116,7 @@ export default function CustomerOverviewPage() {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section className="rounded-xl border bg-card p-6">
           <h2 className="font-display text-xl font-semibold">Where your bookings stand</h2>
-          <ol className="mt-6 grid grid-cols-5 gap-2">
+          <ol className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-2">
             {stats.byStage.map(({ stage, count }, i) => (
               <li key={stage} className="relative">
                 <motion.div

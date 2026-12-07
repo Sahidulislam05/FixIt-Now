@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useAdminBookings } from "@/hooks/queries/use-admin";
 import { BookingStatus } from "@/lib/types";
-import { BOOKING_STATUS_OPTIONS } from "@/lib/booking-status";
+import { BOOKING_STATUS_OPTIONS, formatBookingStatus } from "@/lib/booking-status";
+import { formatTaka } from "@/lib/format";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -65,10 +66,11 @@ export default function AdminBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold md:text-4xl">
+        <p className="eyebrow">Admin</p>
+        <h1 className="mt-1 text-3xl font-semibold md:text-4xl">
           Global Bookings Oversight
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           Monitor and filter all customer service requests across the platform
         </p>
       </div>
@@ -106,7 +108,7 @@ export default function AdminBookingsPage() {
                 <SelectItem value="ALL">All Statuses</SelectItem>
                 {BOOKING_STATUS_OPTIONS.map((s) => (
                   <SelectItem key={s} value={s}>
-                    {s.replace("_", " ")}
+                    {formatBookingStatus(s)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -129,26 +131,31 @@ export default function AdminBookingsPage() {
                       <TableHead>Customer</TableHead>
                       <TableHead>Technician</TableHead>
                       <TableHead>Service</TableHead>
-                      <TableHead>Date & Time</TableHead>
-                      <TableHead>Amount</TableHead>
+                      <TableHead>Date &amp; Time</TableHead>
+                      <TableHead className="text-right">Amount</TableHead>
                       <TableHead>Status</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {visibleBookings.map((b) => (
-                      <TableRow key={b.id}>
-                        <TableCell className="font-semibold">
+                      <TableRow key={b.id} className="animate-rise">
+                        <TableCell className="font-semibold whitespace-nowrap">
                           {b.customer?.name || "Customer"}
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="whitespace-nowrap">
                           {b.technician?.name || "Technician"}
                         </TableCell>
-                        <TableCell>{b.service?.title || "Service"}</TableCell>
-                        <TableCell className="text-xs">
-                          {new Date(b.scheduledDate).toLocaleString()}
+                        <TableCell className="max-w-[220px] truncate">{b.service?.title || "Service"}</TableCell>
+                        <TableCell className="font-mono text-xs whitespace-nowrap text-muted-foreground">
+                          {new Date(b.scheduledDate).toLocaleString("en-GB", {
+                            day: "numeric",
+                            month: "short",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
                         </TableCell>
-                        <TableCell className="font-bold text-primary">
-                          ৳{b.totalPrice}
+                        <TableCell className="text-right font-display text-base font-semibold whitespace-nowrap">
+                          {formatTaka(b.totalPrice)}
                         </TableCell>
                         <TableCell>
                           <BookingStatusBadge status={b.status} />

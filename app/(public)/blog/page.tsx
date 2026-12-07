@@ -18,7 +18,7 @@ export default function BlogPage() {
     <main className="flex-1">
       <PageHeader
         eyebrow="Journal"
-        title={<>Notes from <em className="text-primary">the toolbox.</em></>}
+        title={<>Notes from <span className="text-primary">the toolbox.</span></>}
         description="Short, practical guides on keeping a home in working order — and knowing when to call someone."
       />
 
